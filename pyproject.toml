@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-hardware-match"
+version = "1.0.0"
+description = "智能匹配本地LLM与硬件配置的一站式工具"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "AI Developer", email = "dev@example.com"}
+]
+keywords = ["llm", "local-ai", "gpu", "hardware", "recommender", "cli", "web"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Hardware",
+]
+
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.6.0",
+    "jinja2>=3.1.0",
+    "aiofiles>=23.0.0",
+    "psutil>=5.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.3.0",
+    "mypy>=1.9.0",
+    "pyinstaller>=6.0.0",
+]
+
+[project.scripts]
+llm-match = "llm_hardware_match.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/ai-developer/llm-hardware-match"
+Documentation = "https://github.com/ai-developer/llm-hardware-match#readme"
+Repository = "https://github.com/ai-developer/llm-hardware-match"
+Issues = "https://github.com/ai-developer/llm-hardware-match/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_hardware_match"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
